@@ -1,3 +1,8 @@
+## 2026-12-28 — MUSEA 3.0 D1 修：Viewer 底部按鈕冇反應（pointer capture 食咗 click）
+
+- 根因：`#vstage` pointerdown 即刻 `setPointerCapture(e.pointerId)` → 之後 pointerup/click 被重定向去 `#vstage`（唔係按鈕）→ 所有 viewer 內按鈕（↑ 推到最前、複製、上／下一張…）嘅 onclick 唔會 fire；`#vstage` click handler 反而 toggle 沉浸模式。
+- 修：pointerdown 唔再 capture；改為喺手勢真正開始時才 capture（入 swipe／pinch／pan 時）。
+- sw.js CACHE → musea-v53。
 ## 2026-12-28 — MUSEA 3.0 D1 Viewer 左右滑動手感
 
 - 重寫 viewer gesture（pointer）：
