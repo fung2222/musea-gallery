@@ -1,5 +1,7 @@
 ## 2026-12-28 — MUSEA 3.0 C3 我的畫廊 My Gallery
 
+- 修：`[hidden]{display:none !important}` — `.bar2{display:flex}` 之前蓋過 hidden 屬性，令 `#autoBar` 即使 hidden 都仍然見到（C1 遺留）；而家非 roy 真係唔見。
+
 - 個人 header：頭像（有 avatar 用圖，否則名字首字）、名稱、`AI Creator`、統計（作品數＋首次發佈日期）。
 - 「管理」掣 `#mineManage`：toggle 管理模式；每格出現「改」「刪」→ 改＝開 viewer 編輯提示詞、刪＝開 viewer 刪除確認；管理模式下停用長按拖拉。
 - 空白畫廊新手引導：ART + 文案 + 「上載第一張作品」掣（開上載窗）。
