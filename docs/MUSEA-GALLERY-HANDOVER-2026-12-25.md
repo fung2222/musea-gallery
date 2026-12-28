@@ -907,3 +907,11 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - 修：pointerdown 唔再 capture；改為手勢真正開始時才 `cap(e.pointerId)`（入 swipe／pinch／pan）。
 - 驗（Playwright 390×844）：真 mouse click `#vmovetop` → click target = button、`#tokDlg` 開（未登入時 needToken 路線）；`#vcopy`、`#vnext` 都收到 click；D1 全部 swipe tests 照舊 PASS；tap toggle clean 照舊。
 - sw musea-v53。
+
+### 19.32 D1-A：置頂掣由 Viewer 移入「我的畫廊 → 管理」（2026-12-28，Roy 決定）
+
+- 問題：Viewer 底欄「↑」純圖標、冇文字，用戶唔知係「推到最前」；同「我的畫廊」長按拖拉重疊。
+- 決定（Roy 揀 A）：Viewer 拎走 ↑；「管理」模式每格 → **置頂｜改｜刪** 三個文字掣。
+- 實作：刪 `#vmovetop` markup；舊 handler → `moveTop(it)` 函數；`mgDecorate()` 加置頂掣；提示文字更新。
+- 驗：local mock（/api/me roy、/api/order ok）→ 管理模式見「置頂|改|刪」；撳第 5 格置頂 → toast「已推到最前」、該 item 變第一；`#vmovetop` 不存在；EN 寬度冇溢出（Top/Edit/Delete 37–40px）。
+- sw musea-v54。
