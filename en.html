@@ -2138,7 +2138,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   }
   function paintAutoRow() {
     var row = $("#autoRow");
-    if (!me) { row.hidden = true; return; }
+    if (!me || authOwner !== "roy") { row.hidden = true; return; }
     var a = AUTO[me];
     if (a && a.enabled) {
       var tc = todayCount(me);
