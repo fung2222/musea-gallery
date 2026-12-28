@@ -949,3 +949,10 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - 390×844、1280×900：無橫向溢出；全部 25 件載入、0 破圖；無 pageerror／console error。
 - 效能：FCP ~236ms、DOMContentLoaded ~146ms；grid 圖 `loading=lazy` + `decoding=async`。
 - SW：network-first、cache `musea-v55`、activate 清舊 `musea-*`、skipWaiting+claim；sw.js 回應 `max-age=0 must-revalidate`（更新檢查正常）。
+
+### 19.35 D3 Part 1.1：低風險加固（2026-12-28）
+
+- `_headers`：nosniff、Referrer-Policy strict-origin-when-cross-origin、CSP Report-Only（`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: <api> raw.githubusercontent.com; connect-src 'self' <api> api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`）。
+- a11y：5 個 dialog aria-label（作品資料與提示詞／作品檢視器／我的檔案／作者資料／新手引導；EN 對應）；品牌字改 h1（CSS reset，幾何不變：.word 106×35、header 81px）。
+- 驗：focus 行為原本已正確（開 dialog 焦點入 dialog 內 SUMMARY；Esc 關閉；焦點返 #hbBtnAuthor）。
+- sw musea-v56。
