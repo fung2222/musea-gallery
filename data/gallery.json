@@ -208,6 +208,15 @@
       "id": "roy-20261228-04",
       "owner": "roy",
       "media": "media/roy-20261228-04.jpg",
+      "prompt": "新藝術運動風格，威尼斯運河黎明：蜿蜒運河兩旁古老彩色樓房與拱橋，貢多拉靜靜滑過水面，晨霧輕繞；光線：柔和金粉色晨光灑落水面，倒影如絲帶；鏡頭：低角度廣角，運河置中向遠方延伸；色調：金、粉綠、深藍交織，裝飾性流線圖案；構圖：拱橋在上、貢多拉在下、水面倒影鋪滿前景；畫風：新藝術運動裝飾風格、優雅曲線、精緻細節；9:16 直幅手機桌布，無文字",
+      "model": "Muse",
+      "at": "2026-12-28T08:00:00+08:00",
+      "ord": -7
+    },
+    {
+      "id": "roy-20261228-05",
+      "owner": "roy",
+      "media": "media/roy-20261228-05.jpg",
       "prompt": "Contemporary art-gallery interior with organic curved forms, champagne-gold metal fins, honed travertine, museum-grade spotlights, daring colour block contrast, editorial architectural photography, vertical 9:16, no text, no watermark",
       "model": "Grok",
       "at": "2026-12-28T09:00:07+08:00",
