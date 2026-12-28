@@ -877,3 +877,12 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - Viewer：開之前記 `window.scrollY`，`close` 事件後還原（返回原本瀏覽位置）。
 - sw musea-v50。
 - 實測（390/1280）：25 件全部、0 破圖、0 重複 id；clipboard 等於作品 prompt；viewer close 後 scrollY 保留。
+
+### 19.29 MUSEA 3.0 C3 我的畫廊（PR #45）— 2026-12-28
+
+- 個人 header：頭像／名稱／`AI Creator`／統計（作品數、首次發佈日期，由 items 計）。
+- 「管理」掣 toggle 管理模式 → 每格「改」（viewer 編輯提示詞）／「刪」（viewer 刪除確認）；管理模式停用長按拖拉。
+- 空白畫廊：ART + 引導文案 + 「上載第一張作品」掣（開上載窗）。
+- 權限：前端唔顯示他人管理掣（`#vown` hidden when not owner）；Worker `itemAction` owner 檢查 403（line ~256）；無 token／假 token 實測 401。
+- 刪除後 `renderAll()` 同步 mine/all/home 三個畫面（mock API 測：25→24）。
+- sw musea-v51。
