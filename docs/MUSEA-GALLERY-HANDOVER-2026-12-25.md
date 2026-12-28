@@ -915,3 +915,11 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - 實作：刪 `#vmovetop` markup；舊 handler → `moveTop(it)` 函數；`mgDecorate()` 加置頂掣；提示文字更新。
 - 驗：local mock（/api/me roy、/api/order ok）→ 管理模式見「置頂|改|刪」；撳第 5 格置頂 → toast「已推到最前」、該 item 變第一；`#vmovetop` 不存在；EN 寬度冇溢出（Top/Edit/Delete 37–40px）。
 - sw musea-v54。
+
+### 19.33 MUSEA 3.0 D2：四本手冊整理（2026-12-28）
+
+- 使用者手冊（hbAuthor）：9 段→6 段；刪技術名詞；管理章節寫「我的畫廊 → 管理 → 置頂｜改｜刪」＋長按拖拉。
+- FAQ（hbFaq）：15→12 題，合併重複（登入／加入；上載／規格；改刪／排位），答案縮短。
+- 提示詞手冊 hbPrompt（5 段）、AI 手冊 hbAI（1 段）、hbQuick 不動（git 對比 old/new details 數一致）。
+- 修：整 dialog 內容時補回 `.dscroll` 閉合標籤（否則關閉掣會跌入 scroll 區）—— 已用 DOM 檢查 `close inside dscroll: False`。
+- 中英同步；sw musea-v55。
