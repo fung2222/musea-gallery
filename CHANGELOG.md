@@ -1,3 +1,15 @@
+## 2026-12-28 — MUSEA Gallery 3.0 定版（Release Freeze）
+
+最終驗收通過並進入 Release Freeze。3.0 內容：C1 首頁、C2 全部作品、C3 我的畫廊、D1 Viewer 滑動手感＋按鈕修正、D1-A 置頂移入「管理」、D2 四本手冊整理、D3 Part 1／1.1（安全審核＋headers／a11y 加固）、D3 Part 2 替代跨會員授權測試（本地 18 項／34 checks PASS；T17b JWT alg 白名單）＋ Production 認證＋ Roy 真 session 補測（7 checks PASS）。
+
+定版限制：Production 真實雙 OAuth Session 跨會員測試未完成。本地使用同一份 Worker 程式碼及兩個獨立測試 Session 完成跨會員授權測試，但不能等同 Production 雙 OAuth 端到端測試。
+
+Release Freeze：不再加新功能；不改 API／資料結構／權限架構；不重設計 UI；不改真實會員作品資料；未經批准不部署 Production；只處理已確認重大安全問題／阻斷錯誤／資料損壞。
+
+未解風險（日後獨立安全階段）：登出只清 localStorage（JWT 30 日有效）、KV 刪除失敗可能留孤兒物件、未設 rate limit、CSP 仍 Report-Only 未強制。
+
+版本：sw `musea-v56`；Worker API Version `ddbe5e3e`；main `a1bd145`（PR #55）。
+
 ## 2026-12-28 — D3：JWT header alg 白名單（只准 HS256）
 
 - `readSession()`：先解 JWT header，`head.alg !== "HS256"` → 回 null（401）。之前 worker 唔讀 header alg，只驗 HMAC-SHA256 簽章，所以標籤寫 HS512／RS256／空／缺 alg 但簽章正確都會通過。
