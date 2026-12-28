@@ -956,3 +956,13 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - a11y：5 個 dialog aria-label（作品資料與提示詞／作品檢視器／我的檔案／作者資料／新手引導；EN 對應）；品牌字改 h1（CSS reset，幾何不變：.word 106×35、header 81px）。
 - 驗：focus 行為原本已正確（開 dialog 焦點入 dialog 內 SUMMARY；Esc 關閉；焦點返 #hbBtnAuthor）。
 - sw musea-v56。
+
+### 19.36 D3 Part 2 — 替代跨會員測試（本地 wrangler）+ JWT alg 白名單（2026-12-28）
+
+**本地環境**：worker 源碼同 main（`cloudflare/worker/src/index.js`）；wrangler 4.177.0 `wrangler dev` 本機 8787；本地 D1 套 0001–0003（roy 228278311、nyck 352342935，17 seed items）；本地 KV（ARTWORKS binding）；本地隨機 SESSION_SECRET；測試 config `STATIC_GALLERY_URL=""`（唔拉 production 資料）。**冇連／冇改 production D1／KV**。
+
+**本地 18 項（34 個檢查全 PASS）**：A↔B PATCH/DELETE 403；自己 PATCH/DELETE 200（prompt 真實更新、`deleted_at` 設定、KV 圖刪、gallery 同步）；偽造 owner／authOwner／headers／query 403；`/api/order` 混他人 id 403、自己合法 200、重複／空／唔存在／已刪／混合 403；越權後 D1 逐欄＋KV 不變；`GET /media/<deleted>` 404；JWT 篡改／錯簽／過期／alg:none → 401；member 移除 → 401；清理後 0 件測試作品、0 個測試 KV、gallery 回 17。
+
+**Production 認證（已做）**：無 token／假 token／alg:none／無 token PATCH 唔存在 id → 401；`/api/gallery` 25 件不變。**待 Roy 真 session 補測**（合法操作、唔存在 id → 404）。
+
+**T17b 修正（本次 commit）**：`readSession` 加 JWT header `alg === "HS256"` 白名單；本地重跑 34/34 PASS（HS512／RS256／空／缺 alg → 401；HS256 → 200）。

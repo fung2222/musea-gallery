@@ -1,3 +1,9 @@
+## 2026-12-28 — D3：JWT header alg 白名單（只准 HS256）
+
+- `readSession()`：先解 JWT header，`head.alg !== "HS256"` → 回 null（401）。之前 worker 唔讀 header alg，只驗 HMAC-SHA256 簽章，所以標籤寫 HS512／RS256／空／缺 alg 但簽章正確都會通過。
+- `tools/test_worker_schema.py`：加源碼檢查 `head.alg !== "HS256"`。
+- 本地 wrangler 測試：T17b–f（HS512／RS256／空白 alg／缺 alg → 401；正常 HS256 → 200）全 PASS；全 34/34 checks PASS。
+- （本地測試環境：wrangler dev + 本地 D1／KV，唔連 production。）
 ## 2026-12-28 — MUSEA 3.0 D3 Part 1.1：低風險加固（headers + a11y）
 
 - 新增 `_headers`（Workers static assets）：`X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`Content-Security-Policy-Report-Only`（只報告，未強制）。
