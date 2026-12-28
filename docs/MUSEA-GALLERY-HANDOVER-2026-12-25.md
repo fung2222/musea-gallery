@@ -863,3 +863,17 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - 注意：push 同 workflow_dispatch 一定要留喺 allow-list，否則 main 自動 validate／手動 dispatch 會被擋。
 - 驗收：本 PR 開出後 pull_request_target validate 應該 success（唔再 startup_failure）。
 
+
+### 19.28 MUSEA 3.0 UX（C1 首頁、C2 全部作品）— 2026-12-28
+
+**C1 首頁（PR #43）**
+- 新增分頁「首頁」＝預設（nav：首頁／全部／我的畫廊／規則）。三層：FEATURED ARTWORK（9:16 大圖＋作者＋查看作品；`item.featured=true` 可指定，否則按日期輪選）、LATEST CREATIONS（最新 6 張，按 at 新→舊）、CREATORS（頭像＋名稱＋件數 → 作者畫廊）。
+- 桌面 ≥820px：main 1080px 置中、hero 兩欄（圖＋右側作者／提示詞／日期）、grid 4 欄、nav 置中；main padding-bottom 88px。
+- sw musea-v49。
+
+**C2 全部作品（PR #44）**
+- 篩選 chip：全部作品／最新作品（按日期分組）／按作者（→ 作者畫廊）。
+- 每格：`作者 · MM/DD`＋右上「複製提示詞」掣（`.pbtn`）；撳圖開 viewer。
+- Viewer：開之前記 `window.scrollY`，`close` 事件後還原（返回原本瀏覽位置）。
+- sw musea-v50。
+- 實測（390/1280）：25 件全部、0 破圖、0 重複 id；clipboard 等於作品 prompt；viewer close 後 scrollY 保留。
