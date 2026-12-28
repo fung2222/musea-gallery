@@ -1,3 +1,11 @@
+## 2026-12-28 — MUSEA 3.0 C1 首頁 Home
+
+- 新增分頁「首頁」（`#v-home`，預設分頁）＝三個層次：精選作品（FEATURED ARTWORK，9:16 大圖＋作者＋查看作品；支援 `item.featured=true` 指定，否則按日期輪選）、最新創作（LATEST CREATIONS，最新 6 張，按 `at` 新→舊）、創作者（CREATORS，頭像＋名稱＋件數）。
+- nav 改 4 項：首頁／全部／我的畫廊／規則；`switchView` 支援 home；記住上次分頁。
+- 桌面 ≥820px：main 1080px 置中、hero 兩欄（圖＋右側作者／提示詞／日期）、grid 4 欄、nav 置中。
+- `main` 底部 padding 88px（內容唔會貼住 fixed nav）。
+- sw.js CACHE → musea-v49。
+
 ## 2026-12-28 — MUSEA 3.0 第一階段（A 自動排程掣權限；B 新手快速開始）
 
 - 我的畫廊「AI 自動排程（選用）」「停止 AI 排程」兩個掣：改成只限已驗證登入身分為 `roy` 才顯示（前端 `authOwner` 來自 `/api/me`，唔係只用 CSS 隱藏；普通會員完全唔見）。中英同步。
