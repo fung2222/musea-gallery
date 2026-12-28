@@ -1,3 +1,10 @@
+## 2026-12-28 — MUSEA 3.0 C2 全部作品 Gallery
+
+- 全部頁加三個篩選 chip：全部作品／最新作品（按日期分組）／按作者（作者列→作者畫廊）；預設「全部作品」。
+- 每格作品：作者＋日期（`Roy · 28/12`），右上角新增「複製提示詞」小掣（`pbtn`，撳一下複製該作品 prompt，toast「已複製提示詞」）；撳圖開 reviewer 不變。
+- Viewer：開 viewer 前記低 scrollY，`close` 事件後還原（關閉返回原本瀏覽位置）。
+- 中英同步；sw.js CACHE → musea-v50。
+
 ## 2026-12-28 — MUSEA 3.0 C1 首頁 Home
 
 - 新增分頁「首頁」（`#v-home`，預設分頁）＝三個層次：精選作品（FEATURED ARTWORK，9:16 大圖＋作者＋查看作品；支援 `item.featured=true` 指定，否則按日期輪選）、最新創作（LATEST CREATIONS，最新 6 張，按 `at` 新→舊）、創作者（CREATORS，頭像＋名稱＋件數）。

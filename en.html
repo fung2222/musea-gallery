@@ -417,6 +417,15 @@ button:focus-visible,a:focus-visible{
   .hm-creators{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
   .grid{grid-template-columns:repeat(4,1fr)}
 }
+
+/* ── C2 全部作品 ── */
+.galchips{display:flex;gap:8px;margin:0 0 14px}
+.galchip{flex:1;padding:9px 6px;border:1px solid var(--hair);border-radius:999px;background:transparent;color:var(--mut);font:inherit;font-size:12px;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.galchip.on{color:var(--acc2);border-color:var(--acc2)}
+.galday{font-size:11px;letter-spacing:.12em;color:var(--acc);margin:20px 0 10px}
+#galNew>.galday:first-child{margin-top:2px}
+.galauthors{border-top:1px solid var(--hair);margin-top:4px}
+.cell .pbtn{position:absolute;top:6px;right:6px;z-index:4;width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(212,184,122,.3);border-radius:50%;background:rgba(12,10,9,.5);color:var(--acc2);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 </style>
 </head>
 <body>
@@ -481,9 +490,16 @@ button:focus-visible,a:focus-visible{
 
   <!-- 全部 -->
   <section id="v-all">
+    <div class="galchips">
+      <button type="button" class="galchip on" data-gal="all">All artworks</button>
+      <button type="button" class="galchip" data-gal="new">Latest</button>
+      <button type="button" class="galchip" data-gal="author">By creator</button>
+    </div>
     <div class="membersline" id="membersLine"></div>
     <div class="grid" id="allGrid"></div>
     <div class="empty" id="allEmpty" hidden></div>
+    <div id="galNew" hidden></div>
+    <div class="galauthors" id="galAuthors" hidden></div>
   </section>
 
   <!-- 規則 -->
@@ -924,6 +940,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     if (isNaN(d)) return iso || "";
     return d.toLocaleDateString("zh-HK", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" });
   }
+  function shortDate(iso) { var d = new Date(iso); if (isNaN(d)) return ""; try { return d.toLocaleDateString("zh-HK", { timeZone: "Asia/Hong_Kong", month: "2-digit", day: "2-digit" }); } catch (e) { return ""; } }
   function sortedItems() {
     return (G.items || []).slice().sort(function (a, b) { return Date.parse(b.at || 0) - Date.parse(a.at || 0); });
   }
@@ -941,8 +958,14 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
       openViewer(item, list);
     };
     var au = document.createElement("span");
-    au.className = "au"; au.textContent = nameOf(item.owner);   // 只是標籤，點按它都會開相
-    cell.appendChild(shot); cell.appendChild(au);
+    au.className = "au"; au.textContent = nameOf(item.owner) + " · " + shortDate(item.at);
+    var pb = document.createElement("button"); pb.type = "button"; pb.className = "pbtn";
+    pb.setAttribute("aria-label", document.documentElement.lang === "en" ? "Copy prompt" : "複製提示詞");
+    pb.setAttribute("title", document.documentElement.lang === "en" ? "Copy prompt" : "複製提示詞");
+    pb.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    pb.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    pb.onclick = function (e) { e.stopPropagation(); copyText(item.prompt || "", document.documentElement.lang === "en" ? "Prompt copied" : "已複製提示詞"); };
+    cell.appendChild(shot); cell.appendChild(au); cell.appendChild(pb);
     return cell;
   }
   function fill(gridId, emptyId, items, emptyHtml) {
@@ -1027,10 +1050,57 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
       wrap.appendChild(b);
     });
   }
+  var GAL_MODE = "all";
+  function applyGalMode() {
+    var m = GAL_MODE || "all";
+    document.querySelectorAll(".galchip").forEach(function (b) { b.className = "galchip" + (b.dataset.gal === m ? " on" : ""); });
+    var g = $("#allGrid"), ml = $("#membersLine"), n = $("#galNew"), a = $("#galAuthors"), e = $("#allEmpty");
+    if (g) g.hidden = (m !== "all");
+    if (ml) ml.hidden = (m !== "all");
+    if (n) n.hidden = (m !== "new");
+    if (a) a.hidden = (m !== "author");
+    if (e && m !== "all") e.hidden = true;
+  }
+  function renderGalNew() {
+    var wrap = $("#galNew"); if (!wrap) return;
+    var items = sortedItems(), en = document.documentElement.lang === "en";
+    var groups = [];
+    items.forEach(function (it) { var d = String(it.at || "").slice(0, 10); var last = groups[groups.length - 1]; if (!last || last.d !== d) { last = { d: d, items: [] }; groups.push(last); } last.items.push(it); });
+    wrap.innerHTML = "";
+    groups.forEach(function (grp) {
+      var h = document.createElement("div"); h.className = "galday";
+      h.textContent = hkDate(grp.d) + " · " + grp.items.length + (en ? " works" : " 件");
+      wrap.appendChild(h);
+      var grid = document.createElement("div"); grid.className = "grid";
+      grp.items.forEach(function (it) { grid.appendChild(cellEl(it, items)); });
+      wrap.appendChild(grid);
+    });
+  }
+  function renderGalAuthors() {
+    var wrap = $("#galAuthors"); if (!wrap) return;
+    var items = sortedItems(), en = document.documentElement.lang === "en";
+    var by = {}; items.forEach(function (it) { (by[it.owner] = by[it.owner] || []).push(it); });
+    var keys = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length; });
+    wrap.innerHTML = "";
+    keys.forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "hm-creator";
+      var av = avatarSrc(k);
+      if (av) { var im = document.createElement("img"); im.alt = ""; im.src = av; b.appendChild(im); }
+      else { var sp = document.createElement("span"); sp.className = "hm-cinit"; sp.textContent = (nameOf(k) || "?").slice(0, 1); b.appendChild(sp); }
+      var nm = document.createElement("span"); nm.className = "hm-cname"; nm.textContent = nameOf(k); b.appendChild(nm);
+      var ct = document.createElement("span"); ct.className = "hm-ccount"; ct.textContent = by[k].length + (en ? " works" : " 件作品"); b.appendChild(ct);
+      var ar = document.createElement("span"); ar.className = "hm-arrow"; ar.textContent = "→"; b.appendChild(ar);
+      b.onclick = function () { goAuthor(k); };
+      wrap.appendChild(b);
+    });
+  }
   function renderAll() {
     paintMembers();
     fill("#allGrid", "#allEmpty", sortedItems(),
       ART + "<b>尚未有作品。</b><br>前往「我的畫廊」→「上載作品」，由你開始第一張。");
+    renderGalNew();
+    renderGalAuthors();
+    applyGalMode();
     renderMine();
     renderHome();
   }
@@ -1089,7 +1159,9 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     });
     return VIMG_CACHE[src];
   }
-  function openViewer(item, list) { view = list; viewIdx = list.indexOf(item); paintViewer(); dlgOpen($("#viewer")); }
+  var VSY = 0;
+  function openViewer(item, list) { view = list; viewIdx = list.indexOf(item); paintViewer(); VSY = window.scrollY || 0; dlgOpen($("#viewer")); }
+  (function () { var vd = $("#viewer"); if (vd) vd.addEventListener("close", function () { if (VSY) { window.scrollTo(0, VSY); VSY = 0; } }); })();
   function paintViewer() {
     var it = view[viewIdx]; if (!it) return;
     if (typeof vzReset === "function") vzReset();
@@ -1972,6 +2044,9 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     if (b.dataset.v === "home") b.onclick();
   });
   $("#hmAllMore").onclick = function () { switchView("all"); window.scrollTo(0, 0); };
+  document.querySelectorAll(".galchip").forEach(function (b) {
+    b.onclick = function () { GAL_MODE = b.dataset.gal || "all"; applyGalMode(); window.scrollTo(0, 0); };
+  });
 
   /* ---- 開站 ---- */
   var AUTO = {};
