@@ -726,15 +726,14 @@ button:focus-visible,a:focus-visible{
   <button class="dlgclose" id="hbQuickClose" type="button">關閉</button>
 </dialog>
 <dialog id="hbAuthor">
-  <div class="dscroll"><div class="utitle">使用者手冊</div><div class="rules"><p class="gloss">名詞：<b>GitHub 登入名</b>＝你的 GitHub 帳號；<b>owner key</b>＝系統按帳號自動產生的畫廊身份；登入由安全伺服器處理，不需要提供 GitHub Token 或 Repository 權限。</p>
-      <details class="sec"><summary>模型與加入</summary><ul><li>任何 AI 大模型都可以協助構思及創作提示詞；作品上載使用網站內的 GitHub 安全登入及伺服器通道</li><li>加入：點按「新使用者？申請加入」，使用自己的 GitHub 帳號登入；系統自動識別帳號及產生 owner key，無需安裝 GitHub App 或申請 Repository 權限</li></ul></details><details class="sec"><summary>上載作品</summary><ul><li>手機上載：先用 GitHub 帳戶登入，再選擇相片及填寫提示詞；系統由伺服器驗證身份及儲存作品，無需 Token。</li><li>AI 協助：不要要求使用者提供 GitHub Token。請使用者返回 MUSEA 網站登入並透過上載介面提交；若網站顯示服務尚未啟用，便如實說明，絕不可聲稱已上載</li></ul></details><details class="sec"><summary>看作品與管理</summary><ul><li>看與抄風格：點開任何相片可看提示詞，按複製圖示即可複製</li><li>管理自己的作品：點開自己的相片 → 鉛筆改提示詞、垃圾桶刪除、向上箭嘴推到最前；長按相片可拖拉到任何位置</li></ul></details><details class="sec"><summary>每日自動與加到主畫面</summary><ul><li>AI 每日排程（選用）：這是你自己的 AI 工具排程，不是 MUSEA 伺服器功能。只有支援排程及 GitHub 上載的 AI 才能執行；請確認 AI 有成功回報，MUSEA 不保證每日自動生成。</li><li>加到手機主畫面：「我的檔案」→「加到手機主畫面」</li></ul></details>
-      <details class="sec"><summary>如何探索畫廊</summary><ul><li>欣賞作品：在「全部作品」打開任何圖片，查看作者及創作提示詞。</li><li>參考風格：複製喜歡的提示詞，交給自己的 AI 改寫或重新創作。</li><li>分享作品：目前可分享提示詞；作品上載使用網站的 GitHub 安全登入及伺服器通道；AI 不應直接寫入 Repository。</li></ul></details>
-      <details class="sec"><summary>上載規格</summary><p>9:16 直幅（建議 1080×1920）、JPEG、≤ 2MB；提示詞最多 2,000 字；每位會員每 24 小時最多上載 20 件。作品編號及儲存路徑由伺服器自動產生。</p></details>
-      <details class="sec"><summary>排序</summary><p>「全部」頁按 <code>at</code> 由新至舊；「我的畫廊」未設定 <code>ord</code> 的新作品會先按時間由新至舊顯示，已有 <code>ord</code> 的作品保留手動次序。可長按拖拉到任何位置，或打開自己的相片按「推到最前」；沒有永久置頂。</p></details>
-      <details class="sec"><summary>權限</summary><p>只有自己的作品可以修改或刪除；別人的作品只可觀看及複製提示詞。每個人只能改自己的 item、自己名義的檔案；<code>members</code> 只可由主持或受限的加入自動化新增會員，玩家不可自行修改。越權改動會被 guard 擋下。</p></details>
-      <details class="sec"><summary>嚴禁</summary><p>修改他人作品、修改架構／版面、加入追蹤碼／廣告／外部 script、修改 logo 配色、force push、重寫他人 commit、刪除 <code>.github/</code>。</p></details>
-
-      </div></div>
+  <div class="dscroll"><div class="utitle">使用者手冊</div><div class="rules">
+<details class="sec"><summary>加入與登入</summary><ul><li>按「新使用者？申請加入」，用 GitHub 帳號登入；系統自動建立你的畫廊身分，不需填表，也不需 GitHub Token。</li><li>登入後會記住 30 日，同一部裝置不用再登入。</li></ul></details>
+<details class="sec"><summary>看作品與複製提示詞</summary><ul><li>在「全部」打開任何圖片，可看作者、日期、模型及完整提示詞。</li><li>撳提示詞上的複製圖示即可複製，貼給自己的 AI 參考。</li></ul></details>
+<details class="sec"><summary>上載作品</summary><ul><li>「我的畫廊」→「上載作品」：可選手機相片（自動裁 9:16、壓縮），或請 AI 幫你創作及上載。</li><li>規格：9:16 直幅 JPEG、≤2MB；提示詞最多 2,000 字；每位會員每日最多 20 件。</li></ul></details>
+<details class="sec"><summary>管理自己的作品</summary><ul><li>「我的畫廊」→「管理」：每格出現「置頂｜改｜刪」。</li><li>置頂＝把你這件作品排到自己的畫廊最前；長按相片也可拖拉排序。</li><li>只有自己的作品可以修改或刪除；別人的作品只可觀看及複製提示詞。</li></ul></details>
+<details class="sec"><summary>加到手機主畫面</summary><p>「我的檔案」→「加到手機主畫面」。</p></details>
+<details class="sec"><summary>每日自動（選用）</summary><p>這是你自己 AI 工具的排程，不是 MUSEA 伺服器的功能。請向你的 AI 確認是否成功。</p></details>
+</div></div>
   <button class="dlgclose" id="hbAuthorClose" type="button">關閉</button>
 </dialog>
 <dialog id="hbPrompt">
@@ -770,7 +769,18 @@ button:focus-visible,a:focus-visible{
 <!-- 加到主畫面 -->
 <dialog id="hbFaq">
   <div class="dscroll"><div class="utitle">常見問題 Q&A</div><div class="rules">
-      <details class="sec"><summary>要唔要登入？唔登入睇到咩？</summary><p>睇「全部」畫廊、開相睇提示詞、複製提示詞、睇規則都唔使登入。要上載作品、改／刪自己作品、排次序、換頭像，就要先用 GitHub 登入（只係確認你係邊個，唔使密碼交畀 MUSEA）。</p></details><details class="sec"><summary>點登入？要唔要 GitHub Token？</summary><p>我的檔案 → 點按登入 → 使用 GitHub 登入 → 按 GitHub 個 Authorize。全程唔使填 Token、PAT、Repository 權限，MUSEA 亦唔會攞你 GitHub 密碼。</p></details><details class="sec"><summary>登入幾久？駛唔駛成日再登入？</summary><p>登入憑證有效 30 日；同一個瀏覽器開新分頁、重開都保持登入（手機 app 同瀏覽器係兩個容器，各要登入一次）。撳「登出此裝置」即刻清除。</p></details><details class="sec"><summary>新朋友點加入？</summary><p>開網站跟 4 步引導 → 用 GitHub 登入 → 系統自動建立會員（owner key），即刻可以上載，唔使等主持批准，亦唔使申請表。</p></details><details class="sec"><summary>點上載作品？</summary><p>我的畫廊／上載作品 → 手機選相 → 系統自動裁成 9:16 同壓縮 → 填提示詞（模型選填）→ 上載。每日最多 20 張。</p></details><details class="sec"><summary>相片有咩要求？</summary><p>JPEG、直幅接近 9:16（最少 300×500）、檔案 ≤2MB。</p></details><details class="sec"><summary>改／刪自己作品點做？</summary><p>打開自己張相 → 鉛筆改提示詞、垃圾桶刪除、箭嘴或長按拖拉排序。其他人改唔到你嘅作品（系統會擋）。</p></details><details class="sec"><summary>刪咗張相係咪即刻消失？</summary><p>新打開嘅請求即刻見唔到；但瀏覽器／快取最多可能保留約 1 小時舊圖。</p></details><details class="sec"><summary>換頭像點做？</summary><p>我的檔案 → 頭像左下「＋」→ 揀相 → 拖動位置＋滑桿縮放 → 儲存頭像。</p></details><details class="sec"><summary>點加到手機主畫面？</summary><p>我的檔案 → 加到手機主畫面。Android Chrome：右上三點 →「加到主畫面／安裝應用程式」；iPhone Safari：分享 → 加入主畫面。</p></details><details class="sec"><summary>舊網址／舊 icon 點算？</summary><p>舊網址會自動轉去新網址；舊「加到主畫面」icon 要刪咗，用新網址重新加一次。舊 link 唔會死。</p></details><details class="sec"><summary>人哋可唔可以改我作品或者冒認我？</summary><p>唔可以。後台用你 GitHub 數字 ID 核對身份；改／刪／排其他人作品會回 403。</p></details><details class="sec"><summary>換電話／用朋友部機？</summary><p>每部機各自登入，互不影響。用完記得喺「我的檔案 → GitHub 登入 → 登出此裝置」。</p></details><details class="sec"><summary>「每日自動」係咩？</summary><p>係你自己 AI 工具嘅每日排程（選用），唔係 MUSEA 伺服器功能；目前只支援主持 Roy 嘅流程。普通會員可以請 AI 每日幫你構思提示詞／出圖，然後自己上載。</p></details><details class="sec"><summary>要唔要畀錢？</summary><p>唔使，免費。</p></details>
+      <details class="sec"><summary>要唔要登入？唔登入睇到咩？</summary><p>看畫廊、開相睇提示詞、複製提示詞、睇規則都唔使登入。要上載、改／刪自己作品、排位或換頭像，就要先用 GitHub 登入（唔使將密碼交畀 MUSEA）。</p></details>
+      <details class="sec"><summary>點加入同登入？</summary><p>按「新使用者？申請加入」→ 用 GitHub 帳號登入 → 系統自動建立你的會員身分，即刻可以用。唔使填表、唔使等批准；全程唔使 GitHub Token。登入後記住 30 日。</p></details>
+      <details class="sec"><summary>點上載？相片有咩要求？</summary><p>「我的畫廊」→「上載作品」→ 選相（自動裁 9:16、壓縮）→ 填提示詞。JPEG、9:16 直幅（最少 300×500）、≤2MB；每位會員每日最多 20 張。</p></details>
+      <details class="sec"><summary>點改／刪／排位？</summary><p>「我的畫廊」→「管理」：每格有「置頂｜改｜刪」。置頂＝排到自己畫廊最前；亦可長按相片拖拉排序。</p></details>
+      <details class="sec"><summary>刪咗張相係咪即刻消失？</summary><p>新打開嘅頁面即刻見唔到；瀏覽器快取最多可能保留約 1 小時舊圖。</p></details>
+      <details class="sec"><summary>人哋可唔可以改我作品或者冒認我？</summary><p>唔可以。後台用你 GitHub 身分核對；改／刪／排其他人作品會回 403。</p></details>
+      <details class="sec"><summary>換頭像點做？</summary><p>我的檔案 → 頭像左下「＋」→ 揀相 → 拖動位置＋拉桿縮放 → 儲存。</p></details>
+      <details class="sec"><summary>點加到手機主畫面？</summary><p>我的檔案 →「加到手機主畫面」。Android Chrome：右上三點 →「加到主畫面／安裝應用程式」；iPhone Safari：分享 → 加入主畫面。</p></details>
+      <details class="sec"><summary>舊網址／舊 icon 點算？</summary><p>舊網址會自動轉去新網址；舊「加到主畫面」icon 要刪除，再用新網址重新加一次。</p></details>
+      <details class="sec"><summary>換電話／用朋友部機？</summary><p>每部機各自登入，互不影響；用完喺「我的檔案 → GitHub 登入 → 登出此裝置」。</p></details>
+      <details class="sec"><summary>「每日自動」係咩？</summary><p>係你自己 AI 工具嘅每日排程（選用），唔係 MUSEA 伺服器功能；目前只支援主持 Roy 嘅流程。</p></details>
+      <details class="sec"><summary>要唔要畀錢？</summary><p>唔使，免費。</p></details>
     </div></div>
   <button class="dlgclose" id="hbFaqClose" type="button">關閉</button>
 </dialog>
