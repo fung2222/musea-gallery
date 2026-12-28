@@ -212,6 +212,15 @@
       "model": "Muse",
       "at": "2026-12-28T08:00:00+08:00",
       "ord": -7
+    },
+    {
+      "id": "roy-20261228-05",
+      "owner": "roy",
+      "media": "media/roy-20261228-05.jpg",
+      "prompt": "Contemporary art-gallery interior with organic curved forms, champagne-gold metal fins, honed travertine, museum-grade spotlights, daring colour block contrast, editorial architectural photography, vertical 9:16, no text, no watermark",
+      "model": "Grok",
+      "at": "2026-12-28T09:00:07+08:00",
+      "ord": -7
     }
   ]
 }

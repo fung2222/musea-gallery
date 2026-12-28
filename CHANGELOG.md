@@ -13,6 +13,7 @@
 - 2026-12-27 開 GitHub Actions Policy id 41630（allow pull_request_target for validate.yml；events push/pull_request_target/workflow_dispatch）。
 
 ## 2026-12-26 — Validate token boundary
+- 每日任務：新增 1 張（Grok）。
 
 - 移除 privileged Validate workflow 的 pull_request trigger；保留 pull_request_target 與 workflow_dispatch，避免 PR 修改 merge-ref workflow 後接觸 statuses:write token。
 - PR #19 仍屬 bootstrap PR，不能用未合併的 trusted workflow 自我驗收；此前 smoke runs 不等於 trusted-base 驗收。
