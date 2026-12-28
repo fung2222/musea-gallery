@@ -374,6 +374,12 @@ button:focus-visible,a:focus-visible{
 .avacrop{display:flex;justify-content:center;margin:10px 0}
 .avacrop canvas{width:220px;height:220px;border-radius:50%;background:#000;border:1px solid var(--line);touch-action:none;cursor:grab}
 .avazoom{width:100%;accent-color:var(--acc2)}
+
+.rules ol.quicksteps{counter-reset:qs;list-style:none;padding:0;margin:18px 0 10px}
+.rules ol.quicksteps li{counter-increment:qs;position:relative;padding:0 0 22px 48px;margin:0;font-size:14px;line-height:1.8;color:var(--mut)}
+.rules ol.quicksteps li::before{content:counter(qs,decimal-leading-zero);position:absolute;left:0;top:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,184,122,.4);border-radius:50%;color:var(--acc2);font-size:11px;letter-spacing:.06em}
+.rules ol.quicksteps li b{display:block;font-size:15px;font-weight:500;color:var(--fg);margin:2px 0 2px}
+.rules ol.quicksteps li p{margin:0;font-size:13px;line-height:1.85;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -399,7 +405,7 @@ button:focus-visible,a:focus-visible{
     <div class="bar">
       <button class="upbtn" id="btnUpload" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg> Upload work</button>
     </div>
-    <div class="bar2">
+    <div class="bar2" id="autoBar" hidden>
       <button class="minibtn" id="btnAutoOn" type="button">Optional AI schedule</button>
       <button class="minibtn" id="btnAutoOff" type="button">Stop AI schedule</button>
     </div>
@@ -430,6 +436,7 @@ button:focus-visible,a:focus-visible{
     <div class="rules">
       <p class="mut">MUSEA is a shared gallery: everyone creates 9:16 phone wallpapers with AI and puts them on the same wall, viewing each other's prompts and borrowing styles. Four handbooks below: Author, Prompt, AI, FAQ.</p>
 
+      <button class="uopt first" id="hbBtnQuick" type="button"><b><svg class="hbi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>Quick start</b><span>Three steps: sign in → browse → upload</span></button>
       <button class="uopt" id="hbBtnAuthor" type="button"><b><svg class="hbi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.4-4.5-1.7-7-1v13c2.5-.7 5-.4 7 1 2-1.4 4.5-1.7 7-1V5c-2.5-.7-5-.4-7 1z"/><path d="M12 6v14"/></svg>User handbook</b><span>What you can do, how to play, upload specs, rights</span></button>
       <button class="uopt" id="hbBtnPrompt" type="button"><b><svg class="hbi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l3-1 11-11-3-3L4 16z"/><path d="M14 6l3 3"/></svg>Prompt handbook</b><span>How to write prompts, three ways to ask your AI</span></button>
       <button class="uopt" id="hbBtnAI" type="button"><b><svg class="hbi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>AI handbook</b><span>Format, commits, Daily auto, rights (for AI to read)</span></button>
@@ -595,6 +602,19 @@ button:focus-visible,a:focus-visible{
 <!-- 加到主畫面 -->
 
 <!-- handbooks (dialogs) -->
+<!-- Quick start -->
+<dialog id="hbQuick">
+  <div class="dscroll"><div class="utitle">Quick start</div><div class="rules">
+    <p class="lead">Three steps to begin — you do not need to read all four handbooks first.</p>
+    <ol class="quicksteps">
+      <li><b>Sign in with GitHub</b><p>Tap “My profile” at the top right → “Sign in with GitHub”. Your member identity is created automatically — no forms and no GitHub token needed.</p></li>
+      <li><b>Browse and enjoy</b><p>Open any image on the “All” page to see its creator and prompt. Copy prompts you like for your own AI.</p></li>
+      <li><b>Upload your own AI artwork</b><p>Go to “My Gallery” and tap “Upload”: ask AI to create and upload, or pick a photo from your phone (9:16 JPEG, ≤2MB).</p></li>
+    </ol>
+    <p class="lead">Want more? See the four handbooks below: User, Prompt, AI, FAQ.</p>
+  </div></div>
+  <button class="dlgclose" id="hbQuickClose" type="button">Close</button>
+</dialog>
 <dialog id="hbAuthor">
   <div class="dscroll"><div class="utitle">User handbook</div><div class="rules"><p class="gloss">Terms: <b>GitHub username</b> = your GitHub account; <b>owner key</b> = your automatically assigned gallery identity. Secure sign-in is handled by the server; no GitHub token or repository permission is needed.</p>
       <details class="sec"><summary>Models & joining</summary><ul><li>Any AI model can help create prompts; uploads use the website’s secure GitHub sign-in and server endpoint;</li><li>Join: tap “New here? Apply to join”, sign in to GitHub in your browser and submit the short form. Your account is detected and your owner key is generated automatically; no mobile app or individual host approval is required</li></ul></details><details class="sec"><summary>Uploading</summary><ul><li>If your AI cannot upload: do not share a GitHub token with it or claim an upload succeeded. Return the final prompt only and explain that the secure upload gateway for ordinary members is not enabled yet.</li><li>Ordinary members cannot upload through AI or phone in this version. You can still create images and save prompts; the secure server-side upload gateway will enable uploads later.</li></ul></details><details class="sec"><summary>Browsing & managing</summary><ul><li>Browse and borrow: tap any photo to read its prompt; tap the copy icon to copy it</li><li>Manage your own works: open your photo → pencil to edit prompt, trash to delete, up-arrow to move to top; long-press a photo to drag it anywhere</li></ul></details><details class="sec"><summary>Daily auto & home screen</summary><ul><li>Daily auto: tap “Daily auto image” and share the instruction with your AI to turn it on; “Stop daily auto” turns it off. Only an AI with persistent scheduling and GitHub upload capability can run it; check that it confirms the schedule was created.</li><li>Add to home screen: “My profile” → “Add to home screen”</li></ul></details>
@@ -732,6 +752,8 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   var me = lsGet(ME_KEY);
+  var authOwner = "";  // verified login identity (/api/me); AI schedule buttons only for roy
+  function paintAutoBar() { var bar = $("#autoBar"); if (bar) bar.hidden = !(authOwner === "roy"); }
   var view = [], viewIdx = -1;
 
   var pendingAfterWho = null;
@@ -742,7 +764,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     else { d.removeAttribute("open"); if (!document.querySelector("dialog[open]")) document.body.classList.remove("modal-open", "modal-fallback"); }
   }
   function closeOtherDialogs(keep) {
-    ["#viewer", "#upDlg", "#whoDlg", "#copyDlg", "#authorDlg", "#profDlg", "#joinDlg", "#applyDlg", "#installDlg", "#hbAuthor", "#hbPrompt", "#hbAI", "#aProfDlg", "#tokDlg", "#wlDlg", "#cpDlg"].forEach(function (sel) {
+    ["#viewer", "#upDlg", "#whoDlg", "#copyDlg", "#authorDlg", "#profDlg", "#joinDlg", "#applyDlg", "#installDlg", "#hbQuick", "#hbAuthor", "#hbPrompt", "#hbAI", "#hbFaq", "#aProfDlg", "#tokDlg", "#wlDlg", "#cpDlg"].forEach(function (sel) {
       var d = $(sel);
       if (d && (d.open || d.hasAttribute("open")) && d !== keep) dlgClose(d);
     });
@@ -908,6 +930,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   }
   function setMe(owner) {
     me = owner;
+    paintAutoBar();
     if (!lsSet(ME_KEY, owner)) toast("Cannot save your identity (private mode)");
     paintProfile();
     renderAll();
@@ -1210,7 +1233,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     if (e.key === "ArrowLeft") { e.preventDefault(); vSlideTo(viewIdx - 1, true); }
     else if (e.key === "ArrowRight") { e.preventDefault(); vSlideTo(viewIdx + 1, true); }
   });
-  ["#viewer", "#upDlg", "#whoDlg", "#copyDlg", "#authorDlg", "#profDlg", "#joinDlg", "#applyDlg", "#installDlg", "#hbAuthor", "#hbPrompt", "#hbAI", "#aProfDlg", "#tokDlg", "#wlDlg", "#cpDlg"].forEach(function (sel) {
+  ["#viewer", "#upDlg", "#whoDlg", "#copyDlg", "#authorDlg", "#profDlg", "#joinDlg", "#applyDlg", "#installDlg", "#hbQuick", "#hbAuthor", "#hbPrompt", "#hbAI", "#hbFaq", "#aProfDlg", "#tokDlg", "#wlDlg", "#cpDlg"].forEach(function (sel) {
     $(sel).addEventListener("click", function (e) { if (e.target === this) dlgClose(this); });
   });
 
@@ -1465,6 +1488,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
       tokSet(event.data.token);
       window.__museaAuthPopup = null;
       var who = await apiRequest("/api/me");
+      authOwner = who.owner;
       setMe(who.owner);
       await loadGallery();
       if (upFile_) showForm();
@@ -1777,6 +1801,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   $("#profSwitch").onclick = function () {
     dlgClose($("#profDlg"));
     try { tokDel(); } catch (e) {}
+    authOwner = "";
     setMe("");
     if (apiReady()) openDlg("#tokDlg"); else askWho();
   };
@@ -1802,16 +1827,20 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   $("#tokGo").onclick = function () { startOAuth(); };
   $("#tokClear").onclick = function () {
     try { tokDel(); } catch (e) {}
+    authOwner = "";
+    setMe("");
     toast("Signed out on this device");
     dlgClose($("#tokDlg")); paintProfile();
   };
   $("#aProfClose").onclick = function () { dlgClose($("#aProfDlg")); };
   $("#aProfGalleryBtn").onclick = function () { dlgClose($("#aProfDlg")); goAuthor(AP_OWNER); };
+  $("#hbBtnQuick").onclick = function () { openDlg("#hbQuick"); };
   $("#hbBtnAuthor").onclick = function () { openDlg("#hbAuthor"); };
   $("#hbBtnPrompt").onclick = function () { openDlg("#hbPrompt"); };
   $("#hbBtnAI").onclick = function () { openDlg("#hbAI"); };
   $("#hbBtnFaq").onclick = function () { openDlg("#hbFaq"); };
   $("#hbFaqClose").onclick = function () { dlgClose($("#hbFaq")); };
+  $("#hbQuickClose").onclick = function () { dlgClose($("#hbQuick")); };
   $("#hbAuthorClose").onclick = function () { dlgClose($("#hbAuthor")); };
   $("#hbPromptClose").onclick = function () { dlgClose($("#hbPrompt")); };
   $("#hbAIClose").onclick = function () { dlgClose($("#hbAI")); };
@@ -1902,7 +1931,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     if (apiReady() && tokGet()) {
       var who = null;
       try { who = await apiRequest("/api/me"); } catch (e) { tokDel(); }
-      if (who) { try { setMe(who.owner); } catch (e) { console.warn("setMe after reload", e); } }
+      if (who) { authOwner = who.owner; try { setMe(who.owner); } catch (e) { console.warn("setMe after reload", e); } }
     }
   }).catch(function () {}).finally(function () { loadGallery(); });
 
