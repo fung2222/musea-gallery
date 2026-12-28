@@ -966,3 +966,19 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 **Production 認證（已做）**：無 token／假 token／alg:none／無 token PATCH 唔存在 id → 401；`/api/gallery` 25 件不變。**待 Roy 真 session 補測**（合法操作、唔存在 id → 404）。
 
 **T17b 修正（本次 commit）**：`readSession` 加 JWT header `alg === "HS256"` 白名單；本地重跑 34/34 PASS（HS512／RS256／空／缺 alg → 401；HS256 → 200）。
+
+### 19.37 D3 Part 2 — Production 真實 Session 補測（Roy，2026-12-28）
+
+Roy 喺 A2 手機 Chrome 用自己 GitHub（fung2222）登入 → `/api/me` 回 `{"owner":"roy","github":"fung2222","name":"Roy"}`。
+
+| # | 測試 | 實際 | 結果 |
+|---|------|------|------|
+| P1 | POST /api/upload（專用測試作品，prompt `D3 TEST PROD — original`）| 200；id `roy-20261228-00d28623a3a4f10015eaf3289d7a39ee`（隨機 hex16，唔撞現有 25 件）；gallery 25→26 | PASS |
+| P2 | PATCH 自己測試作品 → prompt `D3 TEST PROD — edited` | 200；`/api/gallery` 即時見到新 prompt | PASS |
+| P3 | PATCH 還原原 prompt | 200；gallery 恢復 `D3 TEST PROD — original` | PASS |
+| P4 | PATCH／DELETE 明確唔存在 id `roy-nonexistent-917e6ba818562a27` | 404 `{"error":"找不到作品。"}`（兩次）；gallery 完全冇變（26 件） | PASS |
+| P5 | DELETE 測試作品 | 200；gallery 26→25（=原本 25 件 ids）；`/media/<id>` → 404 | PASS |
+
+**D1 / KV 前後**：D1 row `deleted_at=2026-12-28T10:47:55.871Z`、prompt 還原 `D3 TEST PROD — original`、`deleted_at IS NULL` count = 25；KV（remote list）冇測試 object（`artworks/…00d2….jpg` 已刪）。`/api/gallery` 25 件、2 會員。
+
+**結論**：本地 18 項 + T17b 修正（alg 白名單）＋ Production 認證（無 token／假 token／alg:none → 401）＋ Roy 真 session 兩項補測全 PASS。**Production 真實雙 OAuth Session 跨會員測試仍未完成**（只有 Roy 一個真實 session；B 方用本地環境有效 session 測）。已知風險：登出只清 localStorage、KV 刪除失敗孤兒物件、未有 rate limit（低／中低）。
