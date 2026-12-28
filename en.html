@@ -516,7 +516,7 @@ button:focus-visible,a:focus-visible{
     </div>
     <div class="autorow" id="autoRow" hidden></div>
     <div class="minehint" id="mineHint" hidden>Long-press a photo to drag and reorder.</div>
-    <div class="minehint mg-manhint" id="mineManHint" hidden>Tap Edit to change the prompt; Delete removes the work.</div>
+    <div class="minehint mg-manhint" id="mineManHint" hidden>Tap Top to move it first, Edit to change the prompt, Delete to remove the work.</div>
     <div class="grid" id="mineGrid"></div>
     <div class="empty" id="mineEmpty" hidden></div>
   </section>
@@ -592,7 +592,6 @@ button:focus-visible,a:focus-visible{
         <button id="vshare" class="vbtn" type="button" aria-label="Share or set as wallpaper" title="Share or set as wallpaper"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button>
         <button id="vcopy" class="vbtn" type="button" aria-label="Copy prompt" title="Copy prompt"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         <span id="vown" hidden>
-          <button id="vmovetop" class="vbtn" type="button" aria-label="Move to top" title="Move to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg></button>
           <button id="vedit" class="vbtn" type="button" aria-label="Edit prompt" title="Edit prompt"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button>
           <button id="vdel" class="vbtn" type="button" aria-label="Delete" title="Delete"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg></button>
         </span>
@@ -1036,6 +1035,10 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     Array.prototype.slice.call(grid.querySelectorAll(".cell")).forEach(function (cell) {
       var it = map[cell.getAttribute("data-id")]; if (!it) return;
       var bar = document.createElement("div"); bar.className = "mgact";
+      var tb = document.createElement("button"); tb.type = "button"; tb.textContent = L ? "Top" : "置頂";
+      tb.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      tb.onclick = function (e) { e.stopPropagation(); moveTop(it); };
+      bar.appendChild(tb);
       var eb = document.createElement("button"); eb.type = "button"; eb.textContent = L ? "Edit" : "改";
       var db = document.createElement("button"); db.type = "button"; db.textContent = L ? "Delete" : "刪";
       eb.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
@@ -1540,19 +1543,17 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     return { mode: "main", data: G };
   }
 
-  $("#vmovetop").onclick = async function () {
-    var it = view[viewIdx]; if (!it) return;
+  async function moveTop(it) {
+    if (!it) return;
     if (!needToken()) return;
     var ids = mineItems().map(function (x) { return x.id; }).filter(function (id) { return id !== it.id; });
     ids.unshift(it.id);
-    var btn = this; btn.disabled = true;
     try {
       var r = await saveOrder(ids);
       if (r.mode === "main") { renderAll(); toast("Moved to top"); }
       else { toast("Submitted — waiting for host approval"); }
     } catch (e) { toast("Failed: " + ((e && e.message) || e)); }
-    btn.disabled = false;
-  };
+  }
   $("#vedit").onclick = function () {
     var it = view[viewIdx]; if (!it) return;
     if (!needToken()) return;

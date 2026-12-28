@@ -1,3 +1,9 @@
+## 2026-12-28 — MUSEA 3.0 D1-A：移除 Viewer ↑ 掣，置頂移入「我的畫廊 → 管理」
+
+- Viewer 底欄拎走「↑ 推到最前」按鈕（`#vmovetop` 移除）；`#vown` 只剩 改／刪。
+- 「我的畫廊 → 管理」每格改為三個文字掣：**置頂｜改｜刪**（`moveTop()` 由舊 handler 抽出；同一 API `/api/order`）。
+- 管理提示文字更新：「撳『置頂』排到最前；『改』改提示詞；『刪』刪除作品。」
+- 中英同步；sw.js CACHE → musea-v54。
 ## 2026-12-28 — MUSEA 3.0 D1 修：Viewer 底部按鈕冇反應（pointer capture 食咗 click）
 
 - 根因：`#vstage` pointerdown 即刻 `setPointerCapture(e.pointerId)` → 之後 pointerup/click 被重定向去 `#vstage`（唔係按鈕）→ 所有 viewer 內按鈕（↑ 推到最前、複製、上／下一張…）嘅 onclick 唔會 fire；`#vstage` click handler 反而 toggle 沉浸模式。
