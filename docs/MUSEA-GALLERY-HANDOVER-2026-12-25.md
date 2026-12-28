@@ -923,3 +923,29 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - 提示詞手冊 hbPrompt（5 段）、AI 手冊 hbAI（1 段）、hbQuick 不動（git 對比 old/new details 數一致）。
 - 修：整 dialog 內容時補回 `.dscroll` 閉合標籤（否則關閉掣會跌入 scroll 區）—— 已用 DOM 檢查 `close inside dscroll: False`。
 - 中英同步；sw musea-v55。
+
+### 19.34 D3 Part 1 — 安全・一致性・回歸審核（2026-12-28，未含跨會員實測）
+
+**A. 安全（讀 code + live 實測）**
+- OAuth：state 存 D1（10 分鐘過期）＋ HttpOnly/Secure/SameSite=Lax cookie 對比＋原子 `DELETE … changes===1` 防重放；scope 只 `read:user`；callback 即時 revoke GitHub token；session＝HMAC-SHA256（`SESSION_SECRET` ≥32 字），30 日 exp；`postMessage` 只去 SITE_ORIGIN。
+- `/api/me`：要有效 session 且 D1 member（owner_key + github_id 對上）→ 否則 401；實測無 token 401。
+- Roy 專屬控制：`authOwner` 由 `/api/me` 設定（非 localStorage 身分）；`autoBar`、`autoRow` 要 `authOwner==="roy"`；`[hidden]` CSS 已修為 `display:none !important`。
+- `itemAction`：`row.owner_key !== member.owner_key` → 403；PATCH／DELETE 都 `AND owner_key=?`；`orderItems` 要求 ids 剛好＝自己全部作品（否則 403）；upload 限每人每日 20；avatar 只改自己。
+- 冇 secret／token 流入 repo（grep `ghp_`／`github_pat_`／private key：只出現喺文件舉例）。
+- 未授權實測：`/api/me`、`/api/order`、`/api/upload`、`/api/avatar` 無 token → **401**；假 token、alg:none token → 401；CORS：唔喺 allowlist 嘅 Origin → 冇 `access-control-allow-origin`；sites origin → 有。
+- 低風險發現：站台回應未加 CSP／X-Content-Type-Options／Referrer-Policy（workers assets 預設）；現時頁面冇第三方 script/追蹤，風險低，日後可加 `_headers`。
+
+**B. 跨會員越權實測** — 待 nyck 登入（用 A2 Chrome 登入後，經 adb forward + chrome_devtools_remote CDP 喺佢 session 內執行 API 測試）。
+
+**C. 一致性 / A11y**
+- zh/en 都 184 buttons、64 imgs；EN 頁只剩「中文」一字（語言切換）；`lang` zh-HK／en；title 正常。
+- 手冊結構一致：作者 6、FAQ 12、提示詞 5、AI 1、quick start 存在。
+- 對比度：body 16.4:1、muted 7.9、kicker 7.3、link/btn 5.76、input 21（全部 ≥4.5）。
+- 所有可見 button 都有 accessible name；無 alt 缺失（img noalt 0）。
+- 低風險：5 個 dialog 冇 aria-label（authorDlg, viewer, profDlg, aProfDlg, wlDlg）；頁面冇 h1。
+- 鍵盤：Enter 開 viewer、ArrowRight 下一張、Esc 關。
+
+**D. 回歸**
+- 390×844、1280×900：無橫向溢出；全部 25 件載入、0 破圖；無 pageerror／console error。
+- 效能：FCP ~236ms、DOMContentLoaded ~146ms；grid 圖 `loading=lazy` + `decoding=async`。
+- SW：network-first、cache `musea-v55`、activate 清舊 `musea-*`、skipWaiting+claim；sw.js 回應 `max-age=0 must-revalidate`（更新檢查正常）。
