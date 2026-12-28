@@ -899,3 +899,11 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - 修正：軸向鎖定、90ms samples 平滑 velocity + 同方向才 commit、方向切換門檻 28px、pointerdown 取消回彈、cached 即時 peek、src 相同唔重設、預載 ±2、justSwiped click guard。
 - 測試（Playwright 390×844，合成 pointer events）：next / prev / 邊界（首向右、尾向左）/ 慢細拖（不轉）/ 垂直滑（不轉）/ 快 flick（轉）/ 滑後 click 唔 immersive / 真 tap 仍 immersive——全部 PASS，無 JS error。
 - sw musea-v52。
+
+### 19.31 D1 修：Viewer 底部按鈕冇反應（2026-12-28，Roy 真機報）
+
+- 現象：Android Viewer 下方中間「↑ 推到最前」按鈕冇反應。
+- 根因：`#vstage` 喺 `pointerdown` 就 `setPointerCapture(e.pointerId)` → 之後 pointerup 同 click 都被 retarget 去 `#vstage`（唔係按鈕）→ 按鈕 `onclick` 唔會執行；`#vstage` click handler 反而 toggle `clean`（沉浸模式）。桌面真 mouse click 一樣中（Playwright 實測 click target = `vstage`）。
+- 修：pointerdown 唔再 capture；改為手勢真正開始時才 `cap(e.pointerId)`（入 swipe／pinch／pan）。
+- 驗（Playwright 390×844）：真 mouse click `#vmovetop` → click target = button、`#tokDlg` 開（未登入時 needToken 路線）；`#vcopy`、`#vnext` 都收到 click；D1 全部 swipe tests 照舊 PASS；tap toggle clean 照舊。
+- sw musea-v53。

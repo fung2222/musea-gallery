@@ -1379,12 +1379,12 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
       if(s.length<2)return 0;
       return (cx-s[0].x)/Math.max(1,t-s[0].t);
     }
+    function cap(id){try{st.setPointerCapture(id);}catch(err){}}
     st.addEventListener("pointerdown",function(e){
       if(VZ.busy||(e.pointerType==="mouse"&&e.button!==0))return;
-      try{st.setPointerCapture(e.pointerId);}catch(err){}
       VZ.pts[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(VZ.pts);
       if(ids.length===2){var a=VZ.pts[ids[0]],b=VZ.pts[ids[1]];
-        VZ.pd=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));VZ.ss=VZ.s;VZ.mode="pinch";VZ.moved=99;clearPeek();
+        VZ.pd=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));VZ.ss=VZ.s;VZ.mode="pinch";VZ.moved=99;clearPeek();cap(e.pointerId);
       }else if(ids.length===1){
         if(VZ.s<=1){var im0=$("#vimg");if(im0){im0.style.transition="none";im0.style.transform="translate3d(0,0,0) scale(1)";}clearPeek();}
         VZ.startX=VZ.lastX=e.clientX;VZ.startY=e.clientY;VZ.lastT=performance.now();VZ.velocityX=0;VZ.moved=0;VZ.mode="";VZ.dragX=0;VZ.justSwiped=false;
@@ -1401,9 +1401,9 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
       var now=performance.now();
       VZ.velocityX=sweep(e.clientX);VZ.lastX=e.clientX;VZ.lastT=now;
       VZ.samples.push({t:now,x:e.clientX});if(VZ.samples.length>12)VZ.samples.shift();
-      if(VZ.s>1){if(!VZ.mode)VZ.mode="pan";if(VZ.mode==="pan"){VZ.x=VZ.panX+dx;VZ.y=VZ.panY+dy;vzClamp();vzApply();}return;}
+      if(VZ.s>1){if(!VZ.mode){VZ.mode="pan";cap(e.pointerId);}if(VZ.mode==="pan"){VZ.x=VZ.panX+dx;VZ.y=VZ.panY+dy;vzClamp();vzApply();}return;}
       if(!VZ.mode&&(Math.abs(dx)>6||Math.abs(dy)>6)){
-        if(Math.abs(dx)>Math.abs(dy)*1.15){VZ.mode="swipe";VZ.swipeDir=dx<0?1:-1;}
+        if(Math.abs(dx)>Math.abs(dy)*1.15){VZ.mode="swipe";VZ.swipeDir=dx<0?1:-1;cap(e.pointerId);}
         else{VZ.mode="v";return;}
       }
       if(VZ.mode==="v")return;
