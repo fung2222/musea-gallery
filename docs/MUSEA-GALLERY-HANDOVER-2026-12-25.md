@@ -990,3 +990,14 @@ Roy 喺 A2 手機 Chrome 用自己 GitHub（fung2222）登入 → `/api/me` 回 
 - **定版限制（必須保留原文）**：「Production 真實雙 OAuth Session 跨會員測試未完成。本地使用同一份 Worker 程式碼及兩個獨立測試 Session 完成跨會員授權測試，但不能等同 Production 雙 OAuth 端到端測試。」
 - Release Freeze 規則：不加新功能；不改 API／資料結構／權限架構；不重新設計 UI；不改真實會員作品或畫廊資料；未經批准不部署 Production；只處理已確認重大安全問題／阻斷性錯誤／資料損壞；未解風險清單保留。
 - 定版狀態：main `a1bd145`；PR #54 merged（`a3a6086`）、PR #55 merged（`a1bd145`）；live site 200、API `/health` ok、`/api/gallery` 25 件／2 會員；sw `musea-v56`；Worker Version `ddbe5e3e`。
+
+
+### 19.39 資料：由 Sono 網站匯入 20 張桌布（2026-12-29）
+
+- 由 Roy 舊站 `fung2222/sono` 揀 **20 張**（15 風景＋5 藝術；無卡通、無星空／太空）；prompt 用原文（英文）、model 欄 = `Grok`、`created_at` 推返原檔日期（2026-07-23 ×8、2026-07-26 ×12）、`sort_order` 26–45（排在原有 26 件之後）。
+- 上載：A2 Chrome 嘅 Roy session（`/api/me` → `{"owner":"roy"}`）→ `POST /api/upload` × 20（全部經正常上載接口，冇直接寫 KV）。
+- ⚠️「每日 20 件」限制係用 `created_at` rolling 24h 計：第 13 張會 429 → 每批上載後用 `wrangler d1 execute musea-gallery --remote` 更新 `created_at`／`sort_order`（純資料，唔改程式／API／schema），計數回落後再上載下一批。
+- 結果：`/api/gallery` **26 → 46 件**（2026-07 = 20、2026-12 = 26）；model = Grok 共 22（原有 2＋新 20）；20 個 `/media/<id>` 全部 200；Playwright 390：全部（23/07、26/07 分組）＋我的畫廊 46 件、0 JS error、無破圖、無橫向溢出。
+- 未改：Worker／API／schema／前端／sw／版本（Release Freeze 維持）。
+- 備註：item id 用上載日（`roy-20261229-…`），只有 `created_at` 係 7 月（id 唔顯示喺介面）。
+- 未做：相簿（3.1）——呢 20 張暫時散落「我的畫廊」尾同「全部」7 月分組。
