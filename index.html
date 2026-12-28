@@ -424,6 +424,24 @@ button:focus-visible,a:focus-visible{
 #galNew>.galday:first-child{margin-top:2px}
 .galauthors{border-top:1px solid var(--hair);margin-top:4px}
 .cell .pbtn{position:absolute;top:6px;right:6px;z-index:4;width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(212,184,122,.3);border-radius:50%;background:rgba(12,10,9,.5);color:var(--acc2);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+/* ── C3 我的畫廊 ── */
+.mg-head{display:flex;align-items:center;gap:16px;margin:6px 0 14px}
+.mg-ava{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#221e1a;display:flex;align-items:center;justify-content:center;border:1px solid var(--hair)}
+.mg-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.mg-ava .mg-init{font-size:22px;color:var(--acc2);letter-spacing:.04em}
+.mg-name{font-size:24px;font-weight:500;color:var(--fg);letter-spacing:.02em;line-height:1.25}
+.mg-role{font-size:10px;letter-spacing:.2em;color:var(--acc);margin-top:4px;text-transform:uppercase}
+.mg-txt .hm-kicker{margin-bottom:6px}
+.mg-stats{display:flex;gap:28px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:12px 2px;margin:0 0 16px}
+.mg-stat{display:flex;align-items:baseline;gap:6px}
+.mg-stat b{font-size:20px;font-weight:500;color:var(--fg)}
+.mg-stat span{font-size:11px;color:var(--mut);letter-spacing:.06em}
+.mg-empty-p{margin:0 0 16px;font-size:13px;line-height:1.8;color:var(--mut)}
+.mgact{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;gap:1px;background:rgba(10,9,8,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.mgact button{flex:1;padding:9px 0;border:0;background:none;color:var(--acc2);font:inherit;font-size:11px;letter-spacing:.06em;cursor:pointer}
+.mgact button+button{border-left:1px solid rgba(212,184,122,.22)}
+.minibtn.on{color:var(--acc2);border-color:var(--acc2)}
 </style>
 </head>
 <body>
@@ -473,8 +491,21 @@ button:focus-visible,a:focus-visible{
 
   <!-- 我的畫廊 -->
   <section id="v-mine" hidden>
+    <div class="mg-head">
+      <div class="mg-ava" id="mgAva"></div>
+      <div class="mg-txt">
+        <div class="hm-kicker">MY GALLERY · 我的畫廊</div>
+        <div class="mg-name" id="mgName">—</div>
+        <div class="mg-role">AI Creator</div>
+      </div>
+    </div>
+    <div class="mg-stats">
+      <div class="mg-stat"><b id="mgCount">0</b><span>作品</span></div>
+      <div class="mg-stat"><b id="mgSince">—</b><span>首次發佈</span></div>
+    </div>
     <div class="bar">
       <button class="upbtn" id="btnUpload" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg> 上載作品</button>
+      <button class="minibtn" id="mineManage" type="button">管理</button>
     </div>
     <div class="bar2" id="autoBar" hidden>
       <button class="minibtn" id="btnAutoOn" type="button">AI 自動排程（選用）</button>
@@ -482,6 +513,7 @@ button:focus-visible,a:focus-visible{
     </div>
     <div class="autorow" id="autoRow" hidden></div>
     <div class="minehint" id="mineHint" hidden>長按相片可拖拉排序。</div>
+    <div class="minehint mg-manhint" id="mineManHint" hidden>撳「改」修改提示詞，撳「刪」刪除作品。</div>
     <div class="grid" id="mineGrid"></div>
     <div class="empty" id="mineEmpty" hidden></div>
   </section>
@@ -982,7 +1014,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   }
   var ART = '<svg class="art" viewBox="0 0 160 86" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M14 74h132" opacity=".65"/><rect x="34" y="22" width="26" height="36"/><rect x="68" y="32" width="18" height="24"/><rect x="94" y="16" width="30" height="42"/><path d="M47 10v8M77 20v8M109 4v8" opacity=".5"/><circle cx="109" cy="37" r="3"/><path d="M95 58l10-12 8 9" opacity=".6"/></svg>';
   var EMPTY_MINE = function () {
-    return me ? (ART + "<b>你的畫廊尚未有作品。</b><br>點按上方「上載作品」——請 AI 為你創作並上載。")
+    return me ? (ART + "<b>你的畫廊尚未有作品。</b><p class=\"mg-empty-p\">請 AI 幫你創作第一張，或直接選手機圖片上載。</p><button type=\"button\" class=\"uopt first\" id=\"mineEmptyUp\"><b>上載第一張作品</b><span>請 AI 創作，或選手機圖片</span></button>")
               : (ART + "<b>請先選擇你的身分。</b><br>點按右上角「我的檔案」選擇名稱。<br><br>初次使用？前往「規則」頁頂點按「一鍵加入 MUSEA Gallery」，將指示貼給你的 AI。");
   };
   function mineItems() {
@@ -997,13 +1029,53 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
     });
     return arr;
   }
+  var MG_MANAGE = false;
+  function mgDecorate() {
+    var grid = $("#mineGrid"); if (!grid) return;
+    var items = mineItems(), map = {};
+    items.forEach(function (it) { map[it.id] = it; });
+    var L = document.documentElement.lang === "en";
+    Array.prototype.slice.call(grid.querySelectorAll(".cell")).forEach(function (cell) {
+      var it = map[cell.getAttribute("data-id")]; if (!it) return;
+      var bar = document.createElement("div"); bar.className = "mgact";
+      var eb = document.createElement("button"); eb.type = "button"; eb.textContent = L ? "Edit" : "改";
+      var db = document.createElement("button"); db.type = "button"; db.textContent = L ? "Delete" : "刪";
+      eb.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      db.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      eb.onclick = function (e) { e.stopPropagation(); openViewer(it, items); var ve = $("#vedit"); if (ve) ve.click(); };
+      db.onclick = function (e) { e.stopPropagation(); openViewer(it, items); var vd = $("#vdel"); if (vd) vd.click(); };
+      bar.appendChild(eb); bar.appendChild(db);
+      cell.appendChild(bar);
+    });
+  }
   function renderMine() {
     paintAutoRow();
-    fill("#mineGrid", "#mineEmpty", mineItems(), EMPTY_MINE());
+    var items = mineItems();
+    fill("#mineGrid", "#mineEmpty", items, EMPTY_MINE());
     var h = $("#mineHint");
-    if (h) h.hidden = !(me && mineItems().length);
-    bindMineDrag();
+    if (h) h.hidden = !(me && items.length && !MG_MANAGE);
+    var mh = $("#mineManHint");
+    if (mh) mh.hidden = !(me && items.length && MG_MANAGE);
+    var av = $("#mgAva");
+    if (av) {
+      av.innerHTML = "";
+      var src = me ? avatarSrc(me) : "";
+      if (src) { var im = document.createElement("img"); im.alt = ""; im.src = src; av.appendChild(im); }
+      else { var sp = document.createElement("span"); sp.className = "mg-init"; sp.textContent = (me ? (nameOf(me) || me) : "?").slice(0, 1); av.appendChild(sp); }
+    }
+    var nm = $("#mgName"); if (nm) nm.textContent = me ? nameOf(me) : "—";
+    var ct = $("#mgCount"); if (ct) ct.textContent = me ? String(items.length) : "0";
+    var sc = $("#mgSince");
+    if (sc) {
+      var earliest = "";
+      items.forEach(function (it) { if (it.at && (!earliest || it.at < earliest)) earliest = it.at; });
+      sc.textContent = earliest ? shortDate(earliest) : "—";
+    }
+    var eu = $("#mineEmptyUp");
+    if (eu) eu.onclick = function () { openUp(); };
+    if (MG_MANAGE && me && items.length) mgDecorate(); else bindMineDrag();
   }
+  (function () { var mm = $("#mineManage"); if (mm) mm.onclick = function () { MG_MANAGE = !MG_MANAGE; var en = document.documentElement.lang === "en"; mm.textContent = MG_MANAGE ? (en ? "Done" : "完成") : (en ? "Manage" : "管理"); mm.className = "minibtn" + (MG_MANAGE ? " on" : ""); renderMine(); }; })();
   function paintMembers() {
     var ms = (G && G.members) || {};
     var keys = Object.keys(ms);
