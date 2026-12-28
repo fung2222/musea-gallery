@@ -110,7 +110,7 @@ header{padding:22px 16px 14px;border-bottom:1px solid var(--line);display:flex;a
   border:1px solid var(--line);border-radius:9px;font-family:inherit}
 .who:active{border-color:var(--acc);color:var(--acc2)}
 .who b{color:var(--acc2);font-weight:600}
-main{padding:10px 14px 24px}
+main{padding:10px 14px 88px}
 section[hidden]{display:none}
 .bar{display:flex;gap:10px;align-items:center;margin:6px 0 14px}
 .upbtn{flex:1;padding:14px;border:1px solid var(--acc);border-radius:10px;background:transparent;
@@ -378,6 +378,43 @@ button:focus-visible,a:focus-visible{
 .rules ol.quicksteps li::before{content:counter(qs,decimal-leading-zero);position:absolute;left:0;top:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,184,122,.4);border-radius:50%;color:var(--acc2);font-size:11px;letter-spacing:.06em}
 .rules ol.quicksteps li b{display:block;font-size:15px;font-weight:500;color:var(--fg);margin:2px 0 2px}
 .rules ol.quicksteps li p{margin:0;font-size:13px;line-height:1.85;color:var(--mut)}
+
+/* ── 首頁 Home (C1) ── */
+.hm-kicker{font-size:10px;letter-spacing:.24em;color:var(--acc);opacity:.9;margin:0 0 12px;display:block}
+.hm-hero{margin:6px 0 30px}
+.hm-herowrap{display:block}
+.hm-heroside{display:none}
+.hm-herobtn{display:block;position:relative;width:100%;padding:0;border:1px solid var(--line);background:var(--card);cursor:zoom-in;overflow:hidden;aspect-ratio:9/16}
+.hm-herobtn img{display:block;width:100%;height:100%;object-fit:cover}
+.hm-herobtn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(9,8,7,.6) 100%);pointer-events:none}
+.hm-herocap{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;z-index:1}
+.hm-herocap b{font-size:16px;font-weight:500;color:#f4eee0;letter-spacing:.05em}
+.hm-herocap span{font-size:11px;color:var(--acc2);letter-spacing:.08em}
+.hm-between{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}
+.hm-between .hm-kicker{margin:0}
+.hm-more{background:none;border:0;padding:6px 0;color:var(--mut);font:inherit;font-size:11px;letter-spacing:.05em;cursor:pointer}
+.hm-more:active{color:var(--acc2)}
+.hm-sec{margin:0 0 30px}
+.hm-creators{border-top:1px solid var(--hair)}
+.hm-creator{display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;background:none;border:0;border-bottom:1px solid var(--hair);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.hm-creator img,.hm-cinit{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#221e1a;display:flex;align-items:center;justify-content:center;color:var(--acc2);font-size:14px}
+.hm-cname{font-size:14px;color:var(--fg)}
+.hm-ccount{font-size:11px;color:var(--mut);margin-left:auto;letter-spacing:.04em;white-space:nowrap}
+.hm-arrow{color:var(--acc2);font-size:14px;margin-left:4px}
+@media(min-width:820px){
+  .hm-herowrap{display:grid;grid-template-columns:minmax(0,min(400px,calc((100vh - 250px) * 0.5625))) 1fr;gap:40px;align-items:center}
+  .hm-herocap{display:none}
+  .hm-heroside{display:block}
+  .hm-sidename{font-size:26px;font-weight:500;color:var(--fg);letter-spacing:.02em;margin:0 0 14px}
+  .hm-sidep{font-size:13px;line-height:1.9;color:var(--mut);margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .hm-sidemt{font-size:11px;letter-spacing:.08em;color:var(--acc);margin:0}
+  main{max-width:1080px;margin:0 auto;padding:22px 24px 40px}
+  header{padding-left:24px;padding-right:24px}
+  nav{justify-content:center;gap:56px}
+  nav button{flex:0 0 auto;padding-left:18px;padding-right:18px}
+  .hm-creators{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
 <body>
@@ -398,6 +435,33 @@ button:focus-visible,a:focus-visible{
 </header>
 
 <main>
+  <!-- 首頁 Home -->
+  <section id="v-home">
+    <div class="hm-hero">
+      <div class="hm-kicker">FEATURED ARTWORK · 精選作品</div>
+      <div class="hm-herowrap">
+        <button type="button" class="hm-herobtn" id="hmFeat" aria-label="打開精選作品">
+          <img id="hmFeatImg" alt="">
+          <span class="hm-herocap"><b id="hmFeatName"></b><span>查看作品 →</span></span>
+        </button>
+
+      <div class="hm-heroside">
+        <div class="hm-sidename" id="hmFeatName2"></div>
+        <p class="hm-sidep" id="hmFeatPrompt"></p>
+        <div class="hm-sidemt" id="hmFeatMeta"></div>
+      </div>
+      </div>
+    </div>
+    <div class="hm-sec">
+      <div class="hm-between"><span class="hm-kicker">LATEST CREATIONS · 最新創作</span><button type="button" class="hm-more" id="hmAllMore">全部作品 →</button></div>
+      <div class="grid" id="hmLatest"></div>
+    </div>
+    <div class="hm-sec">
+      <div class="hm-kicker">CREATORS · 創作者</div>
+      <div class="hm-creators" id="hmCreators"></div>
+    </div>
+  </section>
+
   <!-- 我的畫廊 -->
   <section id="v-mine" hidden>
     <div class="bar">
@@ -444,8 +508,9 @@ button:focus-visible,a:focus-visible{
 </main>
 
 <nav>
-  <button data-v="mine" class="on">我的畫廊</button>
+  <button data-v="home" class="on">首頁</button>
   <button data-v="all">全部</button>
+  <button data-v="mine">我的畫廊</button>
   <button data-v="rules">規則</button>
 </nav>
 
@@ -925,11 +990,52 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
       ? "目前參與：" + keys.map(function (k) { return "<b>" + escHtml(nameOf(k)) + "</b>"; }).join("、")
       : "";
   }
+  function pickFeatured(items) {
+    if (!items.length) return null;
+    for (var i = 0; i < items.length; i++) { if (items[i].featured === true) return items[i]; }
+    var d = new Date();
+    var seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+    return items[seed % items.length];
+  }
+  function renderHome() {
+    var sec = $("#v-home"); if (!sec || !G) return;
+    var items = sortedItems();
+    var feat = pickFeatured(items);
+    var img = $("#hmFeatImg"), nm = $("#hmFeatName"), btn = $("#hmFeat");
+    if (feat) {
+      img.src = feat.media; img.alt = feat.prompt || "";
+      nm.textContent = nameOf(feat.owner);
+      btn.onclick = function () { openViewer(feat, items); };
+      var n2 = $("#hmFeatName2"), p2 = $("#hmFeatPrompt"), m2 = $("#hmFeatMeta");
+      if (n2) n2.textContent = nameOf(feat.owner);
+      if (p2) p2.textContent = feat.prompt || "";
+      if (m2) m2.textContent = (document.documentElement.lang === "en" ? "Featured · " : "精選作品 · ") + hkDate(feat.at);
+    }
+    var grid = $("#hmLatest"); grid.innerHTML = "";
+    var rest = items.filter(function (it) { return !feat || it.id !== feat.id; }).slice(0, 6);
+    rest.forEach(function (it) { grid.appendChild(cellEl(it, items)); });
+    var byOwner = {};
+    items.forEach(function (it) { byOwner[it.owner] = (byOwner[it.owner] || 0) + 1; });
+    var keys = Object.keys(byOwner).sort(function (a, b) { return byOwner[b] - byOwner[a]; });
+    var wrap = $("#hmCreators"); wrap.innerHTML = "";
+    keys.forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "hm-creator";
+      var av = avatarSrc(k);
+      if (av) { var im = document.createElement("img"); im.alt = ""; im.src = av; b.appendChild(im); }
+      else { var sp = document.createElement("span"); sp.className = "hm-cinit"; sp.textContent = (nameOf(k) || "?").slice(0, 1); b.appendChild(sp); }
+      var n = document.createElement("span"); n.className = "hm-cname"; n.textContent = nameOf(k); b.appendChild(n);
+      var c = document.createElement("span"); c.className = "hm-ccount"; c.textContent = byOwner[k] + (document.documentElement.lang === "en" ? " works" : " 件作品"); b.appendChild(c);
+      var a = document.createElement("span"); a.className = "hm-arrow"; a.textContent = "→"; b.appendChild(a);
+      b.onclick = function () { goAuthor(k); };
+      wrap.appendChild(b);
+    });
+  }
   function renderAll() {
     paintMembers();
     fill("#allGrid", "#allEmpty", sortedItems(),
       ART + "<b>尚未有作品。</b><br>前往「我的畫廊」→「上載作品」，由你開始第一張。");
     renderMine();
+    renderHome();
   }
   function setMe(owner) {
     me = owner;
@@ -1850,7 +1956,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
 
   /* ---- 分頁 ---- */
   function switchView(v) {
-    ["mine", "all", "rules"].forEach(function (k) {
+    ["home", "mine", "all", "rules"].forEach(function (k) {
       var sec = $("#v-" + k);
       if (k === v) sec.removeAttribute("hidden"); else sec.setAttribute("hidden", "");
     });
@@ -1862,10 +1968,13 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   document.querySelectorAll("nav button").forEach(function (b) {
     b.onclick = function () {
       if (b.dataset.v === "mine") renderMine();
+      if (b.dataset.v === "home") renderHome();
       switchView(b.dataset.v);
       window.scrollTo(0, 0);
     };
+    if (b.dataset.v === "home") b.onclick();
   });
+  $("#hmAllMore").onclick = function () { switchView("all"); window.scrollTo(0, 0); };
 
   /* ---- 開站 ---- */
   var AUTO = {};
@@ -1942,7 +2051,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   var V0 = "";
   try { V0 = sessionStorage.getItem("musea.view") || ""; } catch (e) {}
-  if (V0 === "all" || V0 === "rules" || V0 === "mine") switchView(V0); else switchView("all");
+  if (V0 === "home" || V0 === "all" || V0 === "rules" || V0 === "mine") switchView(V0); else switchView("home");
   window.scrollTo(0, 0);
   window.addEventListener("load", function () { window.scrollTo(0, 0); });
 
