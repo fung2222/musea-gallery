@@ -45,6 +45,7 @@ class WorkerSchemaTests(unittest.TestCase):
             "musea_oauth_state", "SESSION_SECRET", "crypto.subtle.verify",
             "github_id", "owner_key", "MAX_IMAGE_BYTES", "MAX_PROMPT",
             "只可以管理自己的作品", "withCors", "/api/avatar", "/api/order", "syncStaticGallery", "STATIC_GALLERY_URL",
+            'head.alg !== "HS256"',
         ]:
             self.assertIn(fragment, source)
         self.assertNotIn('access-control-allow-origin": "*"', source)

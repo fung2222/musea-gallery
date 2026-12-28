@@ -55,6 +55,8 @@ async function readSession(request, env) {
   const parts = (auth.startsWith("Bearer ") ? auth.slice(7) : "").split(".");
   if (parts.length !== 3) return null;
   try {
+    const head = JSON.parse(new TextDecoder().decode(fromB64url(parts[0])));
+    if (!head || head.alg !== "HS256") return null;
     const input = parts[0] + "." + parts[1];
     if (!(await crypto.subtle.verify("HMAC", await hmacKey(env), fromB64url(parts[2]), new TextEncoder().encode(input)))) return null;
     const p = JSON.parse(new TextDecoder().decode(fromB64url(parts[1])));
