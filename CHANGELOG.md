@@ -1,3 +1,15 @@
+## 2026-12-28 — MUSEA 3.0 D1 Viewer 左右滑動手感
+
+- 重寫 viewer gesture（pointer）：
+  - 軸向鎖定：|dx|>|dy|×1.15 才入 swipe；垂直滑動唔再誤觸。
+  - 速度用最近 ~90ms samples 平滑計；commit 需同方向（velocity*dx>0）→ 快 flick 先會轉。
+  - 方向切換閾值加大（|dx|>28）；中途唔會因為輕微回彈而閃圖／重載。
+  - pointerdown 先取消殘留回彈 transition（避免中途接手指跳一下）。
+  - 切圖前如果 cached（VIMG_CACHE）即時顯示 peek；否則等 preload+decode。
+  - peek／圖 src 相同唔再重設 src（避免重載閃）。
+  - paintViewer 預載 ±2 張。
+  - 滑動後嘅 click 唔會誤觸沉浸模式（justSwiped flag）；真正 tap 仍然可 toggle。
+- sw.js CACHE → musea-v52。
 ## 2026-12-28 — MUSEA 3.0 C3 我的畫廊 My Gallery
 
 - 修：`[hidden]{display:none !important}` — `.bar2{display:flex}` 之前蓋過 hidden 屬性，令 `#autoBar` 即使 hidden 都仍然見到（C1 遺留）；而家非 roy 真係唔見。

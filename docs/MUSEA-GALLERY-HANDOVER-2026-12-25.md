@@ -886,3 +886,16 @@ The successful GitHub Actions runs above confirm CI and Pages deployment for the
 - 權限：前端唔顯示他人管理掣（`#vown` hidden when not owner）；Worker `itemAction` owner 檢查 403（line ~256）；無 token／假 token 實測 401。
 - 刪除後 `renderAll()` 同步 mine/all/home 三個畫面（mock API 測：25→24）。
 - sw musea-v51。
+
+### 19.30 MUSEA 3.0 D1 Viewer 左右滑動手感（2026-12-28）
+
+- 調查發現：
+  1) 落手 swipe 條件 `|dx|>6 && |dx|>|dy|*1.15` 但冇軸向鎖定，之後 dx 細過 dy 都仍然入 swipe 分支；
+  2) velocity 用單一 pointermove 段（noisy）、commit 條件用 `|velocity|` 唔理方向（回落時都可能會跳）；
+  3) 中途方向翻轉 / `pk` src 不停重設 → 閃；
+  4) `pointerdown` 期間仍有回彈 transition → 接手指跳；
+  5) 每次 `paintViewer` / `finish` 重設 `src`（相同字串）→ 可能重載；
+  6) 滑動後嘅 click 會 toggle `#viewer.clean`（沉浸模式）→ UI 一閃。
+- 修正：軸向鎖定、90ms samples 平滑 velocity + 同方向才 commit、方向切換門檻 28px、pointerdown 取消回彈、cached 即時 peek、src 相同唔重設、預載 ±2、justSwiped click guard。
+- 測試（Playwright 390×844，合成 pointer events）：next / prev / 邊界（首向右、尾向左）/ 慢細拖（不轉）/ 垂直滑（不轉）/ 快 flick（轉）/ 滑後 click 唔 immersive / 真 tap 仍 immersive——全部 PASS，無 JS error。
+- sw musea-v52。
