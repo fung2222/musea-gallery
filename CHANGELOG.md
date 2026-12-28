@@ -1,3 +1,9 @@
+## 2026-12-28 — MUSEA 3.0 D3 Part 1.1：低風險加固（headers + a11y）
+
+- 新增 `_headers`（Workers static assets）：`X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`Content-Security-Policy-Report-Only`（只報告，未強制）。
+- 5 個 dialog 加 `aria-label`（authorDlg／viewer／profDlg／aProfDlg／wlDlg；中英）。
+- 首頁品牌字改為 `<h1 class="word">`（CSS reset：margin 0、font-size 1rem、font-weight 400）→ 版面幾何不變（量過 .word rect 106×35、header 81px 一致）。
+- sw.js CACHE → musea-v56。
 ## 2026-12-28 — MUSEA 3.0 D2：四本手冊整理
 
 - 使用者手冊：9 段 → 6 段（加入與登入／看作品與複製提示詞／上載作品／管理自己的作品／加到手機主畫面／每日自動（選用））；「管理」流程改寫成「管理 → 置頂｜改｜刪」；刪走技術名詞（ord／item／guard／force push／.github 等）。
