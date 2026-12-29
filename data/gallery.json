@@ -239,6 +239,15 @@
       "model": "Muse",
       "at": "2026-12-29T07:58:30+08:00",
       "ord": -9
+    },
+    {
+      "id": "roy-20261229-02",
+      "owner": "roy",
+      "media": "media/roy-20261229-02.jpg",
+      "prompt": "Minimalist composition: a single gold circle on a deep burgundy wall, one shaft of light, radical negative space, vertical 9:16, no text, no watermark",
+      "model": "Gemini",
+      "at": "2026-12-29T08:00:57+08:00",
+      "ord": -10
     }
   ]
 }
