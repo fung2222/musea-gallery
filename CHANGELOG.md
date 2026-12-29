@@ -1,3 +1,5 @@
+- 新增 Roy 作品 `roy-20261229-01`：超現實主義風格京都嵐山竹林晨霧，高聳翠綠竹林如天然拱廊，清晨薄霧流動，巨型金紅錦鯉游弋竹林上空，鱗片泛晨光，魚尾拖光軌，翠綠對金紅大膽對比，石徑小人剪影，9:16 直幅手機桌布，無文字；model: Muse；ord: -9（排第一）。
+
 ## 2026-12-28 — MUSEA Gallery 3.0 定版（Release Freeze）
 
 最終驗收通過並進入 Release Freeze。3.0 內容：C1 首頁、C2 全部作品、C3 我的畫廊、D1 Viewer 滑動手感＋按鈕修正、D1-A 置頂移入「管理」、D2 四本手冊整理、D3 Part 1／1.1（安全審核＋headers／a11y 加固）、D3 Part 2 替代跨會員授權測試（本地 18 項／34 checks PASS；T17b JWT alg 白名單）＋ Production 認證＋ Roy 真 session 補測（7 checks PASS）。
