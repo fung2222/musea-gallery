@@ -869,6 +869,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
 
 (function () {
   var G = null;
+  var FEATURED_ID = "";
   var ME_KEY = "musea.owner";
   var REPO = "fung2222/musea-gallery";
   var $ = function (s) { return document.querySelector(s); };
@@ -1098,6 +1099,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
   }
   function pickFeatured(items) {
     if (!items.length) return null;
+    if (FEATURED_ID) { for (var fi = 0; fi < items.length; fi++) { if (items[fi].id === FEATURED_ID) return items[fi]; } }
     for (var i = 0; i < items.length; i++) { if (items[i].featured === true) return items[i]; }
     var d = new Date();
     var seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
@@ -2188,6 +2190,7 @@ if (location.hostname === "fung2222.github.io") { try { if (navigator.serviceWor
       row.innerHTML = "Daily auto <b>enabled</b> · today " + tc.n + " works" + ltTxt;
     } else { row.hidden = true; row.innerHTML = ""; }
   }
+  fetch("data/featured.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { FEATURED_ID = (d && d.id) ? String(d.id) : ""; if (G) renderHome(); }).catch(function () {});
   fetch("data/auto.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : {}; })
     .then(function (d) { AUTO = (d && typeof d === "object") ? d : {}; paintAutoRow(); })
