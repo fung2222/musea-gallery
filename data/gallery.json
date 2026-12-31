@@ -275,6 +275,15 @@
       "model": "Grok",
       "at": "2026-12-31T08:03:32+08:00",
       "ord": -13
+    },
+    {
+      "id": "roy-20261231-03",
+      "owner": "roy",
+      "media": "media/roy-20261231-03.jpg",
+      "prompt": "Wide vista of a misty Alpine valley at dawn, tiny lone house in the foreground, layered mountains fading into pink haze, cinematic landscape photography, vertical 9:16, no text, no watermark",
+      "model": "Gemini",
+      "at": "2026-12-31T08:05:37+08:00",
+      "ord": -14
     }
   ]
 }
