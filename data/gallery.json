@@ -266,6 +266,15 @@
       "model": "Muse",
       "at": "2026-12-31T07:57:44+08:00",
       "ord": -12
+    },
+    {
+      "id": "roy-20261231-02",
+      "owner": "roy",
+      "media": "media/roy-20261231-02.jpg",
+      "prompt": "Oil painting of a sunflower field under stormy skies, thick impasto brushwork, dramatic golden light, post-impressionist style, vertical 9:16, no text, no watermark",
+      "model": "Grok",
+      "at": "2026-12-31T08:03:32+08:00",
+      "ord": -13
     }
   ]
 }
