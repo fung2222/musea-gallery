@@ -11,10 +11,8 @@ MUSEA is a shared AI art gallery with no fixed number of members — one person,
 - Visual identity: a quiet, editorial digital art gallery — charcoal-black canvas, warm champagne/brass accents, geometric diamond mark, close-set 9:16 artwork wall, restrained motion and clear prompt-first viewing.
 - Artwork data: `data/gallery.json`
 - Images: `media/`
-- Implementation plan: `docs/MUSEA-2.0-UX-ARCHITECTURE-REVIEW.md`
 - Design system: `docs/MUSEA-DESIGN-SYSTEM.md`
-- Latest AI handover: `docs/MUSEA-GALLERY-HANDOVER-2026-12-25.md`
-- Technical history: `HANDOVER.md`
+- Handover (single entry): `HANDOVER.md`
 
 ## Main areas
 
