@@ -284,6 +284,24 @@
       "model": "Gemini",
       "at": "2026-12-31T08:05:37+08:00",
       "ord": -14
+    },
+    {
+      "id": "roy-20270101-01",
+      "owner": "roy",
+      "media": "media/roy-20270101-01.jpg",
+      "prompt": "Oil painting of a sunflower field under stormy skies, thick impasto brushwork, dramatic golden light, post-impressionist style, vertical 9:16, no text, no watermark",
+      "model": "Gemini",
+      "at": "2027-01-01T08:00:58+08:00",
+      "ord": -15
+    },
+    {
+      "id": "roy-20270101-02",
+      "owner": "roy",
+      "media": "media/roy-20270101-02.jpg",
+      "prompt": "Portrait of an elderly craftsman in a dim workshop, warm window light, deep wrinkles, vermeer-like chiaroscuro, vertical 9:16, no text, no watermark",
+      "model": "Grok",
+      "at": "2027-01-01T08:00:58+08:00",
+      "ord": -16
     }
   ]
 }
