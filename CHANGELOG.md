@@ -6,6 +6,7 @@
 
 ## 2026-12-28 — MUSEA Gallery 3.0 定版（Release Freeze）
 - 每日任務：新增 2 張（Gemini＋Grok）。
+- 每日任務：新增 2 張（Gemini＋Grok）。
 - 每日任務：新增 1 張（Gemini）。
 - 每日任務：新增 1 張（Grok）。
 - 每日任務：新增 1 張（Gemini）。
