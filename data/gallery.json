@@ -302,6 +302,24 @@
       "model": "Grok",
       "at": "2027-01-01T08:00:58+08:00",
       "ord": -16
+    },
+    {
+      "id": "roy-20270102-01",
+      "owner": "roy",
+      "media": "media/roy-20270102-01.jpg",
+      "prompt": "Watercolour illustration of a rainy Tokyo alley at night, neon reflections, loose translucent washes, sketchy ink outlines, vertical 9:16, no text, no watermark",
+      "model": "Gemini",
+      "at": "2027-01-02T08:00:58+08:00",
+      "ord": -17
+    },
+    {
+      "id": "roy-20270102-02",
+      "owner": "roy",
+      "media": "media/roy-20270102-02.jpg",
+      "prompt": "Macro close-up of iridescent butterfly wing scales, abstract patterns, vivid blue and gold, ultra detailed, fine-art photography, vertical 9:16, no text, no watermark",
+      "model": "Grok",
+      "at": "2027-01-02T08:00:58+08:00",
+      "ord": -18
     }
   ]
 }
